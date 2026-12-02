@@ -1,0 +1,13 @@
+name: OpenSpec Check
+
+on:
+  workflow_call:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    uses: canonical/identity-team/.github/workflows/_openspec-check.yaml@757289bb4cb3ca639bbc49945b07749a6432c4a0 # v1.20.1

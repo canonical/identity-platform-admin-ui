@@ -9,6 +9,8 @@ on:
      - "release-**"
      tags:
      - "v**"
+     paths-ignore:
+     - "openspec/**"
    pull_request:
      branches:
      - "*"

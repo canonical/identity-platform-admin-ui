@@ -1,0 +1,27 @@
+name: OpenSpec Drift Detection
+
+on:
+  pull_request:
+    types: [opened, reopened, ready_for_review]
+    paths-ignore:
+      - "docs/**"
+      - "*.md"
+      - ".github/**"
+      - "tests/**"
+  issue_comment:
+    types: [created]
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.event.issue.number || github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  id-token: write
+  contents: read
+  pull-requests: write
+  issues: write
+
+jobs:
+  detect-drift:
+    uses: canonical/identity-team/.github/workflows/_openspec-drift-detect.yaml@757289bb4cb3ca639bbc49945b07749a6432c4a0 # v1.20.1
+    secrets: inherit

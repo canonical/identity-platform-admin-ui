@@ -17,7 +17,7 @@ jobs:
     - name: Checkout repository
       uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
 
-    - uses: canonical/craft-actions/rockcraft-pack@main
+    - uses: canonical/craft-actions/rockcraft-pack@88a0380ce7249ee4d7fc8afa3008b1f7d096f369 # main
       id: rockcraft
     - name: Set rock output
       id: set
